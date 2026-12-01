@@ -14,8 +14,14 @@ namespace Smart_Delivery_Management_System.Struct
 
         //-----------------------------------------------------------
 
-        public string TrackingCode { get; }
- 
+        public string TrackingCode
+        {
+            get
+            {
+                return trackingCode;
+            }
+        }
+
         public string Description
         {
             get
@@ -104,7 +110,11 @@ namespace Smart_Delivery_Management_System.Struct
 
         public Shipment(string trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination)
         {
-
+            this.trackingCode = trackingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
         }
 
         public void UpdateDeliveryFee(decimal newFee)
