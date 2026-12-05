@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
+
 namespace Smart_Delivery_Management_System.Struct
 {
     internal class Shipment
@@ -32,8 +33,9 @@ namespace Smart_Delivery_Management_System.Struct
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    Console.WriteLine("invalid");
-                    return;
+                    throw new ArgumentException("invalid");
+                    //Console.WriteLine("invalid");
+                    //return;
                 }
                 description = value;
             }
@@ -49,8 +51,9 @@ namespace Smart_Delivery_Management_System.Struct
             {
                 if (value <= 0)
                 {
-                    Console.WriteLine("invalid");
-                    return;
+                    throw new ArgumentException("invalid");
+                    //Console.WriteLine("invalid");
+                    //return;
                 }
                 weight = value;
             }
@@ -66,8 +69,9 @@ namespace Smart_Delivery_Management_System.Struct
             {
                 if (value <= 0)
                 {
-                    Console.WriteLine("invalid");
-                    return;
+                    throw new ArgumentException("invalid");
+                    //Console.WriteLine("invalid");
+                    //return;
                 }
                 deliveryFee = value;
             }
@@ -85,7 +89,7 @@ namespace Smart_Delivery_Management_System.Struct
             }
         }
 
-        public decimal EstimatedCost
+        public virtual decimal EstimatedCost
         {
             get
             {
@@ -98,8 +102,9 @@ namespace Smart_Delivery_Management_System.Struct
         {
             if (string.IsNullOrWhiteSpace(trackingCode))
             {
-                Console.WriteLine("invalid");
-                return;
+                throw new ArgumentException("invalid");
+                //Console.WriteLine("invalid");
+                //return;
             }
             this.trackingCode = trackingCode;
             Description = "Unknown";
@@ -122,13 +127,14 @@ namespace Smart_Delivery_Management_System.Struct
             DeliveryFee = newFee;
         }
 
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
-            Console.WriteLine($"Tracking Code:  {TrackingCode}");
-            Console.WriteLine($"Description:    {Description}");
-            Console.WriteLine($"Weight:         {Weight}");
-            Console.WriteLine($"Delivery Fee:   {DeliveryFee}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            Console.WriteLine($"Tracking Code       : {TrackingCode}");
+            Console.WriteLine($"Description         : {Description}");
+            Console.WriteLine($"Weight:             : {Weight}");
+            Console.WriteLine($"Delivery Fee        : {DeliveryFee}");
+            Console.WriteLine($"Estimated Cost      : {EstimatedCost}");
+            Console.WriteLine();
         }
     }
 }

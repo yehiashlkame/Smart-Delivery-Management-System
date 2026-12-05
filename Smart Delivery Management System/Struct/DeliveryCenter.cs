@@ -6,7 +6,7 @@ namespace Smart_Delivery_Management_System.Struct
 {
     internal class DeliveryCenter
     {
-        private Shipment[] shipments = new Shipment[10];
+        private Shipment[] shipments = new Shipment[20];
 
         public Shipment this[int index]
         {
@@ -57,6 +57,40 @@ namespace Smart_Delivery_Management_System.Struct
             }
 
             return false;
+        }
+
+        private string centerName;
+
+        public DeliveryCenter(string CenterName)
+        {
+            centerName = CenterName;
+        }
+
+        public bool RemoveShipment(string trackingCode)
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                if (shipments[i] != null && shipments[i].TrackingCode == trackingCode)
+                {
+                    shipments[i] = null;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        public void PrintAllShipments()
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+
+                if (shipments[i] != null)
+                {
+                    shipments[i].PrintShipment();
+                    
+                }
+
+            }
         }
     }
 }

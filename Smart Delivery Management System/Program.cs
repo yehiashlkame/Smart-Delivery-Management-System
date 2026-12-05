@@ -32,82 +32,195 @@ namespace Smart_Delivery_Management_System
             //Console.WriteLine(deliveryAddress.City);
             //Console.WriteLine(deliveryAddress2.City);
 
-            DeliveryCenter center = new DeliveryCenter();
+            Console.WriteLine("Enter Center Name:");
+            string centerName = Console.ReadLine();
 
-            for (int i = 0; i < 3; i++)
+            DeliveryCenter center = new DeliveryCenter(centerName);
+
+
+
+            Console.WriteLine($"Enter data for Standered Shipment");
+
+            Console.WriteLine("Tracking Code: ");
+            string trackingCode = Console.ReadLine();
+
+            Console.WriteLine("Description: ");
+            string description = Console.ReadLine();
+
+            Console.WriteLine("Weight: ");
+            int weight = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Delivery Fee: ");
+            decimal deliveryFee = decimal.Parse(Console.ReadLine());
+
+            //Console.WriteLine("City: ");
+            //string city = Console.ReadLine();
+
+            //Console.WriteLine("Street: ");
+            //string street = Console.ReadLine();
+
+            //Console.WriteLine("Building Number: ");
+            //int buildingNumber = int.Parse(Console.ReadLine());
+
+            DeliveryAddress address = new DeliveryAddress(/*city, street, buildingNumber*/);
+
+            StandardShipment standardShipment = new StandardShipment(trackingCode, description, weight, deliveryFee, address);
+
+            //center.AddShipment(standardShipment);
+
+
+            if (center.AddShipment(standardShipment))
             {
-                Console.WriteLine($"Enter data for Shipment {i + 1}");
+                Console.WriteLine("Shipment added successfully.");
+            }
 
-                Console.WriteLine("Tracking Code: ");
-                string trackingCode = Console.ReadLine();
+            //-----------------------------------------------------------------------------
 
-                Console.WriteLine("Description: ");
-                string description = Console.ReadLine();
+            Console.WriteLine("Enter data for Express Shipment");
 
-                Console.WriteLine("Weight: ");
-                int weight = int.Parse(Console.ReadLine());
+            Console.WriteLine("Tracking Code: ");
+            trackingCode = Console.ReadLine();
 
-                Console.WriteLine("Delivery Fee: ");
-                decimal deliveryFee = decimal.Parse(Console.ReadLine());
+            Console.WriteLine("Description: ");
+            description = Console.ReadLine();
 
-                Console.WriteLine("City: ");
-                string city = Console.ReadLine();
+            Console.WriteLine("Weight: ");
+            weight = int.Parse(Console.ReadLine());
 
-                Console.WriteLine("Street: ");
-                string street = Console.ReadLine();
+            Console.WriteLine("Delivery Fee: ");
+            deliveryFee = decimal.Parse(Console.ReadLine());
 
-                Console.WriteLine("Building Number: ");
-                int buildingNumber = int.Parse(Console.ReadLine());
+            Console.WriteLine("Extra Fee: ");
+            decimal extraFee = decimal.Parse(Console.ReadLine());
 
-                DeliveryAddress address = new DeliveryAddress(city, street, buildingNumber);
+            //Console.WriteLine("City: ");
+            //city = Console.ReadLine();
 
-                Shipment shipment = new Shipment(trackingCode,description,weight,deliveryFee,address);
+            //Console.WriteLine("Street: ");
+            //street = Console.ReadLine();
 
-                if (center.AddShipment(shipment))
-                {
-                    Console.WriteLine("Shipment added successfully.");
-                }
+            //Console.WriteLine("Building Number: ");
+            //buildingNumber = int.Parse(Console.ReadLine());
+
+
+            address = new DeliveryAddress(/*city, street, buildingNumber*/);
+
+            ExpressShipment expressShipment = new ExpressShipment(trackingCode, description, weight, deliveryFee, address, extraFee);
+
+            //center.AddShipment(expressShipment);
+
+            if (center.AddShipment(expressShipment))
+            {
+                Console.WriteLine("Shipment added successfully.");
+            }
+
+            //---------------------------------------------------------------------------------------
+
+            Console.WriteLine("Enter data for International Shipment");
+
+            Console.WriteLine("Tracking Code: ");
+            trackingCode = Console.ReadLine();
+
+            Console.WriteLine("Description: ");
+            description = Console.ReadLine();
+
+            Console.WriteLine("Weight: ");
+            weight = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Delivery Fee: ");
+            deliveryFee = decimal.Parse(Console.ReadLine());
+
+            //Console.WriteLine("City: ");
+            //city = Console.ReadLine();
+
+            //Console.WriteLine("Street: ");
+            //street = Console.ReadLine();
+
+            //Console.WriteLine("Building Number: ");
+            //buildingNumber = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Destination Country: ");
+            string destinationCountry = Console.ReadLine();
+
+            Console.WriteLine("Customs Fee: ");
+            decimal customsFee = decimal.Parse(Console.ReadLine());
+
+            address = new DeliveryAddress(/*city, street, buildingNumber*/);
+
+            InternationalShipment internationalShipment = new InternationalShipment(trackingCode, description, weight, deliveryFee, address, destinationCountry, customsFee);
+
+            //center.AddShipment(internationalShipment);
+
+            if (center.AddShipment(internationalShipment))
+            {
+                Console.WriteLine("Shipment added successfully.");
             }
 
 
-            Console.WriteLine("---All Shipments---");
+            /////////////////////////////////////////////////////////////////////////////
 
-            for (int i = 0; i < 3; i++)
+            //Console.WriteLine("---All Shipments---");
+            Console.WriteLine();
+            Console.WriteLine("----------------------------------");
+            Console.WriteLine($"DElivery center : {centerName}");
+            Console.WriteLine("----------------------------------");
+
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    center[i].PrintShipment();
+            //}
+
+            center.PrintAllShipments();
+
+            //Console.WriteLine("Enter Tracking Code to search: ");
+            //string searchCode = Console.ReadLine();
+
+            //Shipment foundShipment = center[searchCode];
+
+            //if (foundShipment != null)
+            //{
+            //    Console.WriteLine("Shipment found: " + foundShipment.TrackingCode + " - " + foundShipment.Description);
+            //}
+            //else
+            //{
+            //    Console.WriteLine("Shipment not found.");
+            //}
+
+            Console.WriteLine("Enter Tracking Code to remove: ");
+            string removeCode = Console.ReadLine();
+
+            if (center.RemoveShipment(removeCode))
             {
-                center[i].PrintShipment();
-            }
-
-            
-            Console.WriteLine("Enter Tracking Code to search: ");
-            string searchCode = Console.ReadLine();
-
-            Shipment foundShipment = center[searchCode];
-
-            if (foundShipment != null)
-            {
-                Console.WriteLine("Shipment found: " + foundShipment.TrackingCode + " - " + foundShipment.Description);
+                Console.WriteLine("Shipment removed successfully.");
             }
             else
             {
                 Console.WriteLine("Shipment not found.");
             }
 
-            
-            Console.WriteLine("---Struct Copy Behavior---");
+            Console.WriteLine("Remaining Shipments");
 
-            DeliveryAddress address1 = center[0].Destination;
+            center.PrintAllShipments();
 
-            DeliveryAddress address2 = address1;
 
-            address2.BuildingNumber = 20;
-            address2.Street = "Makram Ebeid Street";
+            //Console.WriteLine("---Struct Copy Behavior---");
 
-            Console.WriteLine("Original Address: " + address1.GetFullAddress());
+            //DeliveryAddress address1 = center[0].Destination;
 
-            Console.WriteLine("Copied Address: " + address2.GetFullAddress());
+            //DeliveryAddress address2 = address1;
+
+            //address2.BuildingNumber = 20;
+            //address2.Street = "Makram Ebeid Street";
+
+            //Console.WriteLine("Original Address: " + address1.GetFullAddress());
+
+            //Console.WriteLine("Copied Address: " + address2.GetFullAddress());
+
             #endregion
+
+
         }
 
     }
-    
+
 }
