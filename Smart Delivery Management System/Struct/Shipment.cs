@@ -136,5 +136,19 @@ namespace Smart_Delivery_Management_System.Struct
             Console.WriteLine($"Estimated Cost      : {EstimatedCost}");
             Console.WriteLine();
         }
+
+        //-------------------------------------------------------------
+
+        public void UpdateWeight(int newWeight)
+        {
+            Weight = newWeight;
+        }
+
+        public void UpdateWeight(int newWeight, int ExtraPackingWeight)
+        {
+            Weight = newWeight + ExtraPackingWeight;
+        }
+
+
     }
 }

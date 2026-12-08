@@ -61,9 +61,10 @@ namespace Smart_Delivery_Management_System.Struct
 
         private string centerName;
 
-        public DeliveryCenter(string CenterName)
+        public DeliveryCenter(string CenterName, Driver driver)
         {
             centerName = CenterName;
+            Driver = driver;
         }
 
         public bool RemoveShipment(string trackingCode)
@@ -87,10 +88,18 @@ namespace Smart_Delivery_Management_System.Struct
                 if (shipments[i] != null)
                 {
                     shipments[i].PrintShipment();
-                    
+
                 }
 
             }
         }
+
+        public Driver Driver { get; set; }
+
+
+
+
+
+
     }
 }

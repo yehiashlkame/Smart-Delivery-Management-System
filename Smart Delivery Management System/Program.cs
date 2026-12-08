@@ -7,6 +7,9 @@ namespace Smart_Delivery_Management_System
         static void Main()
         {
             Console.WriteLine("Smart Delivery Management System");
+
+            #region Theoretical Questions
+
             #region Q1
             //a) struct is a value type , modifying the copy does not affect the original variable
             //b) class is a reference type , modifying the copy affects the original variable
@@ -22,6 +25,41 @@ namespace Smart_Delivery_Management_System
             #endregion
             //---------------------------------------------------------
             #region Q3
+            //a) class is a reference type, struct is a value type.
+            //b) classes support inheritance and are more suitable for managing complex data and large applications.
+            #endregion
+            //---------------------------------------------------------
+            #region Q4
+            //a) class Shipment is parent
+            //b) class ExpressShipment is child
+            //c) class ExpressShipment inherited Tracking code
+            //d) Inheritance allows code reusability, reduces code duplication, and makes code easier to maintain.
+            #endregion
+            //---------------------------------------------------------
+            #region Q5
+            //a) >
+            // Method Overloading : Same method name with different parameters
+            // Method Overriding  : Redefining a parent class method in a child class using override
+
+            //b) >
+            // Static Binding     : The method call is resolved at compile time
+            // Dynamic Binding    : The method call is resolved at runtime based on the actual object type
+            #endregion
+            //---------------------------------------------------------
+            #region Q6
+            //a) sealed class prevents other classes from inheriting from it
+
+            //b) >
+            // Sealed Class  : Prevents inheritance
+            // Sealed Method : Prevents further overriding in derived classes
+
+            //c) No sealed methods cannot be overridden again because sealed keyword prevents further overriding
+            #endregion
+            #endregion
+
+            #region Practical
+
+            #region Q3
 
             //DeliveryAddress deliveryAddress = new DeliveryAddress("Cairo", "Tahrir", 15);
 
@@ -35,9 +73,18 @@ namespace Smart_Delivery_Management_System
             Console.WriteLine("Enter Center Name:");
             string centerName = Console.ReadLine();
 
-            DeliveryCenter center = new DeliveryCenter(centerName);
+            Console.WriteLine("Enter Driver ID:");
+            int driverId = int.Parse(Console.ReadLine());
 
+            Console.WriteLine("Enter Driver Name:");
+            string fullName = Console.ReadLine();
 
+            Console.WriteLine("Enter Driver Phone:");
+            int phoneNumber = int.Parse(Console.ReadLine());
+
+            Driver driver = new Driver(driverId, fullName, phoneNumber);
+
+            DeliveryCenter center = new DeliveryCenter(centerName , driver);
 
             Console.WriteLine($"Enter data for Standered Shipment");
 
@@ -73,6 +120,8 @@ namespace Smart_Delivery_Management_System
             {
                 Console.WriteLine("Shipment added successfully.");
             }
+
+            
 
             //-----------------------------------------------------------------------------
 
@@ -113,6 +162,7 @@ namespace Smart_Delivery_Management_System
             {
                 Console.WriteLine("Shipment added successfully.");
             }
+
 
             //---------------------------------------------------------------------------------------
 
@@ -156,8 +206,8 @@ namespace Smart_Delivery_Management_System
                 Console.WriteLine("Shipment added successfully.");
             }
 
-
-            /////////////////////////////////////////////////////////////////////////////
+           
+            //---------------------------------------------------------------------------------------
 
             //Console.WriteLine("---All Shipments---");
             Console.WriteLine();
@@ -165,6 +215,10 @@ namespace Smart_Delivery_Management_System
             Console.WriteLine($"DElivery center : {centerName}");
             Console.WriteLine("----------------------------------");
 
+            Console.WriteLine();
+            Console.WriteLine($"Driver's Name : {driver.fullName}");
+            Console.WriteLine();
+            Console.WriteLine("----------------------------------");
             //for (int i = 0; i < 3; i++)
             //{
             //    center[i].PrintShipment();
@@ -186,6 +240,44 @@ namespace Smart_Delivery_Management_System
             //    Console.WriteLine("Shipment not found.");
             //}
 
+            //--------------------------------------------------------------------
+            Console.WriteLine("Printing Using DeliveryHelper");
+
+            DeliveryHelper.PrintShipmentDetails(standardShipment);
+            DeliveryHelper.PrintShipmentDetails(expressShipment);
+            DeliveryHelper.PrintShipmentDetails(internationalShipment);
+
+            //Console.WriteLine("----------------------------------");
+
+            //-------------------------------------------------------------------
+
+            Console.WriteLine("Updating Weight");
+
+            Console.WriteLine($"Original Weight     : {standardShipment.Weight}");
+
+            standardShipment.UpdateWeight(5);
+
+            Console.WriteLine($"Updated Weight      : {standardShipment.Weight}");
+
+            standardShipment.UpdateWeight(5, 5);
+
+            Console.WriteLine($"Updated Weight After Packing : {standardShipment.Weight}");
+
+            Console.WriteLine("----------------------------------");
+
+            //------------------------------------------------------------------
+
+            Console.WriteLine("Printing Using Shipment[]");
+
+            Shipment[] shipments = {standardShipment,expressShipment,internationalShipment};
+
+            foreach (Shipment shipment in shipments)
+            {
+                shipment.PrintShipment();
+            }
+
+            //------------------------------------------------------------------
+
             Console.WriteLine("Enter Tracking Code to remove: ");
             string removeCode = Console.ReadLine();
 
@@ -198,9 +290,9 @@ namespace Smart_Delivery_Management_System
                 Console.WriteLine("Shipment not found.");
             }
 
-            Console.WriteLine("Remaining Shipments");
+            //Console.WriteLine("Remaining Shipments");
 
-            center.PrintAllShipments();
+            //center.PrintAllShipments();
 
 
             //Console.WriteLine("---Struct Copy Behavior---");
@@ -218,6 +310,7 @@ namespace Smart_Delivery_Management_System
 
             #endregion
 
+            #endregion
 
         }
 

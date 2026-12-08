@@ -11,7 +11,7 @@ namespace Smart_Delivery_Management_System.Struct
 
         private decimal customsFee;
 
-        public InternationalShipment(string trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination,string destinationCountry, decimal customsFee) : base(trackingCode, description, weight, deliveryFee, destination)
+        public InternationalShipment(string trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination, string destinationCountry, decimal customsFee) : base(trackingCode, description, weight, deliveryFee, destination)
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
@@ -62,11 +62,11 @@ namespace Smart_Delivery_Management_System.Struct
 
         public override void PrintShipment()
         {
-            
+
             Console.WriteLine();
             Console.WriteLine("International Shipment");
             Console.WriteLine();
-            
+
 
             Console.WriteLine($"Tracking Code       : {TrackingCode}");
             Console.WriteLine($"Description         : {Description}");
@@ -79,5 +79,13 @@ namespace Smart_Delivery_Management_System.Struct
             Console.WriteLine("----------------------------------");
 
         }
+
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine("Generating Customs Report...");
+        }
+
+
+
     }
 }
