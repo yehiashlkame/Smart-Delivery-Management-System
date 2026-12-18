@@ -1,4 +1,8 @@
-﻿using Smart_Delivery_Management_System.Struct;
+﻿using Smart_Delivery_Management_System.Class;
+using Smart_Delivery_Management_System.Class.Abstract;
+using Smart_Delivery_Management_System.Class.Inherit;
+using Smart_Delivery_Management_System.Class.Interface;
+using Smart_Delivery_Management_System.Struct;
 
 namespace Smart_Delivery_Management_System
 {
@@ -55,6 +59,23 @@ namespace Smart_Delivery_Management_System
 
             //c) No sealed methods cannot be overridden again because sealed keyword prevents further overriding
             #endregion
+            //---------------------------------------------------------
+            #region Q7
+            //a) Abstraction is hiding unnecessary details and showing only essential features
+            //b) Abstraction is one of the four pillars of OOP because it reduces complexity
+            // and makes the code easier to understand and maintain
+            #endregion
+            //---------------------------------------------------------
+            #region Q8
+            //a) Abstract Class can contain fields, constructors, and implemented methods
+            // Interface defines a contract that classes must implement
+
+            //b) When we need to define common behavior for different classes
+            // without forcing them to inherit from the same base class
+
+            //c) A class cannot inherit from multiple abstract classes
+            // but it can implement multiple interfaces
+            #endregion
             #endregion
 
             #region Practical
@@ -73,18 +94,18 @@ namespace Smart_Delivery_Management_System
             Console.WriteLine("Enter Center Name:");
             string centerName = Console.ReadLine();
 
-            Console.WriteLine("Enter Driver ID:");
-            int driverId = int.Parse(Console.ReadLine());
+            //Console.WriteLine("Enter Driver ID:");
+            //int driverId = int.Parse(Console.ReadLine());
 
-            Console.WriteLine("Enter Driver Name:");
-            string fullName = Console.ReadLine();
+            //Console.WriteLine("Enter Driver Name:");
+            //string fullName = Console.ReadLine();
 
-            Console.WriteLine("Enter Driver Phone:");
-            int phoneNumber = int.Parse(Console.ReadLine());
+            //Console.WriteLine("Enter Driver Phone:");
+            //int phoneNumber = int.Parse(Console.ReadLine());
 
-            Driver driver = new Driver(driverId, fullName, phoneNumber);
+            //Driver driver = new Driver(driverId, fullName, phoneNumber);
 
-            DeliveryCenter center = new DeliveryCenter(centerName , driver);
+            DeliveryCenter center = new DeliveryCenter(centerName/* , driver*/);
 
             Console.WriteLine($"Enter data for Standered Shipment");
 
@@ -215,16 +236,56 @@ namespace Smart_Delivery_Management_System
             Console.WriteLine($"DElivery center : {centerName}");
             Console.WriteLine("----------------------------------");
 
-            Console.WriteLine();
-            Console.WriteLine($"Driver's Name : {driver.fullName}");
-            Console.WriteLine();
-            Console.WriteLine("----------------------------------");
+            //Console.WriteLine();
+            //Console.WriteLine($"Driver's Name : {driver.fullName}");
+            //Console.WriteLine();
+            //Console.WriteLine("----------------------------------");
             //for (int i = 0; i < 3; i++)
             //{
             //    center[i].PrintShipment();
             //}
 
             center.PrintAllShipments();
+            Console.WriteLine();
+            Console.WriteLine("Tracking Status");
+            //Console.WriteLine();
+            center.PrintTrackingStatuses();
+            Console.WriteLine();
+            Console.WriteLine("----------------------------------");
+            Console.WriteLine();
+            Console.WriteLine("Insurance");
+
+            DeliveryReport report = new DeliveryReport();
+            Console.WriteLine();
+            report.PrintInsurance(standardShipment);
+            Console.WriteLine();
+            report.PrintInsurance(expressShipment);
+            Console.WriteLine();
+            report.PrintInsurance(internationalShipment);
+            Console.WriteLine();
+            Console.WriteLine("----------------------------------");
+            Console.WriteLine();
+            Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
+            Console.WriteLine();
+            Console.WriteLine("----------------------------------");
+
+            //----------------------------------------------------
+            //Console.WriteLine("Printing Using ITrackable[]");
+
+            //ITrackable[] trackables ={standardShipment,expressShipment,internationalShipment };
+
+            //foreach (ITrackable trackable in trackables)
+            //{
+            //    Console.WriteLine(trackable.GetTrackingStatus());
+            //}
+            //Console.WriteLine("Printing Using IInsurable[]");
+
+            //IInsurable[] insurables ={standardShipment,expressShipment,internationalShipment};
+
+            //foreach (IInsurable insurable in insurables)
+            //{
+            //    Console.WriteLine($"Insurance Cost: {insurable.CalculateInsurance()}");
+            //}
 
             //Console.WriteLine("Enter Tracking Code to search: ");
             //string searchCode = Console.ReadLine();
@@ -241,45 +302,45 @@ namespace Smart_Delivery_Management_System
             //}
 
             //--------------------------------------------------------------------
-            Console.WriteLine("Printing Using DeliveryHelper");
+            //Console.WriteLine("Printing Using DeliveryHelper");
 
-            DeliveryHelper.PrintShipmentDetails(standardShipment);
-            DeliveryHelper.PrintShipmentDetails(expressShipment);
-            DeliveryHelper.PrintShipmentDetails(internationalShipment);
+            //DeliveryHelper.PrintShipmentDetails(standardShipment);
+            //DeliveryHelper.PrintShipmentDetails(expressShipment);
+            //DeliveryHelper.PrintShipmentDetails(internationalShipment);
 
             //Console.WriteLine("----------------------------------");
 
             //-------------------------------------------------------------------
 
-            Console.WriteLine("Updating Weight");
+            //Console.WriteLine("Updating Weight");
 
-            Console.WriteLine($"Original Weight     : {standardShipment.Weight}");
+            //Console.WriteLine($"Original Weight     : {standardShipment.Weight}");
 
-            standardShipment.UpdateWeight(5);
+            //standardShipment.UpdateWeight(5);
 
-            Console.WriteLine($"Updated Weight      : {standardShipment.Weight}");
+            //Console.WriteLine($"Updated Weight      : {standardShipment.Weight}");
 
-            standardShipment.UpdateWeight(5, 5);
+            //standardShipment.UpdateWeight(5, 5);
 
-            Console.WriteLine($"Updated Weight After Packing : {standardShipment.Weight}");
+            //Console.WriteLine($"Updated Weight After Packing : {standardShipment.Weight}");
 
-            Console.WriteLine("----------------------------------");
+            //Console.WriteLine("----------------------------------");
 
             //------------------------------------------------------------------
 
-            Console.WriteLine("Printing Using Shipment[]");
+            //Console.WriteLine("Printing Using Shipment[]");
 
-            Shipment[] shipments = {standardShipment,expressShipment,internationalShipment};
+            //Shipment[] shipments = {standardShipment,expressShipment,internationalShipment};
 
-            foreach (Shipment shipment in shipments)
-            {
-                shipment.PrintShipment();
-            }
+            //foreach (Shipment shipment in shipments)
+            //{
+            //    shipment.PrintShipment();
+            //}
 
             //------------------------------------------------------------------
 
             Console.WriteLine("Enter Tracking Code to remove: ");
-            string removeCode = Console.ReadLine();
+                                                string removeCode = Console.ReadLine();
 
             if (center.RemoveShipment(removeCode))
             {

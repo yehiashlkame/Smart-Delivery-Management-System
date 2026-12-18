@@ -1,10 +1,13 @@
-﻿using System;
+﻿using Smart_Delivery_Management_System.Class.Abstract;
+using Smart_Delivery_Management_System.Class.Interface;
+using Smart_Delivery_Management_System.Struct;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Smart_Delivery_Management_System.Struct
+namespace Smart_Delivery_Management_System.Class.Inherit
 {
-    internal class ExpressShipment : Shipment
+    internal class ExpressShipment : Shipment, ITrackable, IInsurable
     {
         private decimal extrafee;
 
@@ -42,11 +45,11 @@ namespace Smart_Delivery_Management_System.Struct
 
         public override void PrintShipment()
         {
-            
+
             Console.WriteLine();
             Console.WriteLine("Express Shipment");
             Console.WriteLine();
-            
+
 
             Console.WriteLine($"Tracking Code       : {TrackingCode}");
             Console.WriteLine($"Description         : {Description}");
@@ -58,5 +61,15 @@ namespace Smart_Delivery_Management_System.Struct
             Console.WriteLine("----------------------------------");
 
         }
-    }   
+
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Out for Delivery";
+        }
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
+        }
+
+    }
 }

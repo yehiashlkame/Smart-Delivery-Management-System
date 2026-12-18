@@ -1,11 +1,14 @@
-﻿using System;
+﻿using Smart_Delivery_Management_System.Class.Abstract;
+using Smart_Delivery_Management_System.Class.Interface;
+using Smart_Delivery_Management_System.Struct;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Text;
 
-namespace Smart_Delivery_Management_System.Struct
+namespace Smart_Delivery_Management_System.Class.Inherit
 {
-    internal class InternationalShipment : Shipment
+    internal class InternationalShipment : Shipment, ITrackable, IInsurable
     {
         private string destinationCountry;
 
@@ -85,7 +88,14 @@ namespace Smart_Delivery_Management_System.Struct
             Console.WriteLine("Generating Customs Report...");
         }
 
-
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been Delivered";
+        }
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
+        }
 
     }
 }

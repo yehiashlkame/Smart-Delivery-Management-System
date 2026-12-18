@@ -1,11 +1,12 @@
-﻿using System;
+﻿using Smart_Delivery_Management_System.Struct;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 
-namespace Smart_Delivery_Management_System.Struct
+namespace Smart_Delivery_Management_System.Class.Abstract
 {
-    internal class Shipment
+    internal abstract class Shipment
     {
         private string trackingCode;
         private string description;
@@ -89,14 +90,17 @@ namespace Smart_Delivery_Management_System.Struct
             }
         }
 
-        public virtual decimal EstimatedCost
-        {
-            get
-            {
-                return DeliveryFee + (Weight * 5);
-            }
+        //public virtual decimal EstimatedCost
+        //{
+        //    get
+        //    {
+        //        return DeliveryFee + (Weight * 5);
+        //    }
 
-        }
+        //}
+
+        public abstract decimal EstimatedCost { get; }
+
 
         public Shipment(string trackingCode)
         {
@@ -127,15 +131,21 @@ namespace Smart_Delivery_Management_System.Struct
             DeliveryFee = newFee;
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine($"Tracking Code       : {TrackingCode}");
-            Console.WriteLine($"Description         : {Description}");
-            Console.WriteLine($"Weight:             : {Weight}");
-            Console.WriteLine($"Delivery Fee        : {DeliveryFee}");
-            Console.WriteLine($"Estimated Cost      : {EstimatedCost}");
-            Console.WriteLine();
-        }
+
+
+        //public virtual void PrintShipment()
+        //{
+        //    Console.WriteLine($"Tracking Code       : {TrackingCode}");
+        //    Console.WriteLine($"Description         : {Description}");
+        //    Console.WriteLine($"Weight:             : {Weight}");
+        //    Console.WriteLine($"Delivery Fee        : {DeliveryFee}");
+        //    Console.WriteLine($"Estimated Cost      : {EstimatedCost}");
+        //    Console.WriteLine();
+        //}
+
+        public abstract void PrintShipment();
+
+
 
         //-------------------------------------------------------------
 

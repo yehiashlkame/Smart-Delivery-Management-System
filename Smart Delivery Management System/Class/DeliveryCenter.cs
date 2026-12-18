@@ -1,8 +1,10 @@
-﻿using System;
+﻿using Smart_Delivery_Management_System.Class.Abstract;
+using Smart_Delivery_Management_System.Class.Interface;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Smart_Delivery_Management_System.Struct
+namespace Smart_Delivery_Management_System.Class
 {
     internal class DeliveryCenter
     {
@@ -61,10 +63,10 @@ namespace Smart_Delivery_Management_System.Struct
 
         private string centerName;
 
-        public DeliveryCenter(string CenterName, Driver driver)
+        public DeliveryCenter(string CenterName/*, Driver driver*/)
         {
             centerName = CenterName;
-            Driver = driver;
+            //Driver = driver;
         }
 
         public bool RemoveShipment(string trackingCode)
@@ -98,7 +100,18 @@ namespace Smart_Delivery_Management_System.Struct
 
 
 
-
+        public void PrintTrackingStatuses()
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                if (shipments[i] != null)
+                {
+                    ITrackable trackable = (ITrackable)shipments[i];
+                    Console.WriteLine();
+                    Console.WriteLine(trackable.GetTrackingStatus());
+                }
+            }
+        }
 
 
     }
