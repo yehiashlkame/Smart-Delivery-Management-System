@@ -6,13 +6,22 @@ using System.Text;
 
 namespace Smart_Delivery_Management_System.Class.Abstract
 {
-    internal abstract class Shipment
+    internal abstract partial class Shipment
     {
         private string trackingCode;
         private string description;
         private int weight;
         private decimal deliveryFee;
         private DeliveryAddress destination;
+
+        private static int TotalShipmentsCreated;
+
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized");
+        }
+
 
         //-----------------------------------------------------------
 
@@ -124,6 +133,7 @@ namespace Smart_Delivery_Management_System.Class.Abstract
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+            TotalShipmentsCreated++;
         }
 
         public void UpdateDeliveryFee(decimal newFee)
@@ -158,6 +168,36 @@ namespace Smart_Delivery_Management_System.Class.Abstract
         {
             Weight = newWeight + ExtraPackingWeight;
         }
+
+
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)MemberwiseClone();
+        }
+
+        public virtual Shipment CopyShipment()
+        {
+            Shipment copy = (Shipment)MemberwiseClone();
+
+            copy.Destination = new DeliveryAddress(Destination.City, Destination.Street, Destination.BuildingNumber);
+            return copy;
+        }
+
+        public Shipment DeepCopy()
+        {
+            Shipment copy = (Shipment)MemberwiseClone();
+
+            copy.Destination = new DeliveryAddress(Destination.City, Destination.Street, Destination.BuildingNumber);
+            return copy;
+        }
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
+        }
+
+        partial void OnTrackingStatusChanged(string newStatus);
+
 
 
     }

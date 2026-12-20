@@ -18,6 +18,7 @@ namespace Smart_Delivery_Management_System.Class.Inherit
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
+            UpdateTrackingStatus("Delivered");
         }
 
         public string DestinationCountry
@@ -88,10 +89,10 @@ namespace Smart_Delivery_Management_System.Class.Inherit
             Console.WriteLine("Generating Customs Report...");
         }
 
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} has been Delivered";
-        }
+        //public string GetTrackingStatus()
+        //{
+        //    return $"Shipment {TrackingCode} has been Delivered";
+        //}
         public decimal CalculateInsurance()
         {
             return EstimatedCost * 0.12m;

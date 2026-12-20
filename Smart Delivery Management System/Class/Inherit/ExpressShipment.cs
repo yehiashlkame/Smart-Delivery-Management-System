@@ -14,6 +14,7 @@ namespace Smart_Delivery_Management_System.Class.Inherit
         public ExpressShipment(string trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination, decimal extrafee) : base(trackingCode, description, weight, deliveryFee, destination)
         {
             this.ExtraFee = extrafee;
+            UpdateTrackingStatus("Out for Delivery");
         }
 
         public decimal ExtraFee
@@ -62,10 +63,12 @@ namespace Smart_Delivery_Management_System.Class.Inherit
 
         }
 
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} is Out for Delivery";
-        }
+        //public string GetTrackingStatus()
+        //{
+        //    return $"Shipment {TrackingCode} is Out for Delivery";
+        //}
+
+
         public decimal CalculateInsurance()
         {
             return EstimatedCost * 0.08m;

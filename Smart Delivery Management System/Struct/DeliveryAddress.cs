@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Smart_Delivery_Management_System.Struct
 {
-    internal struct DeliveryAddress
+    internal class DeliveryAddress
     {
         public string City;
         public string Street;

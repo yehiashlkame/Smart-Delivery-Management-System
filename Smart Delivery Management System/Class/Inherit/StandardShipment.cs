@@ -8,12 +8,12 @@ using System.Text;
 
 namespace Smart_Delivery_Management_System.Class.Inherit
 {
-    internal class StandardShipment : Shipment, ITrackable, IInsurable
+    internal class StandardShipment : Shipment, ITrackable, IInsurable 
     {
         public StandardShipment(string trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination)
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
-
+            UpdateTrackingStatus("Ready");
         }
 
         public override decimal EstimatedCost
@@ -53,15 +53,25 @@ namespace Smart_Delivery_Management_System.Class.Inherit
             Console.WriteLine();
             Console.WriteLine("----------------------------------");
         }
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} is Ready";
-        }
+
+        //public StandardShipment(string trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
+        //{
+        //    UpdateTrackingStatus("Ready");
+        //}
+
+
 
         public decimal CalculateInsurance()
         {
             return EstimatedCost * 0.05m;
         }
+
+
+        public override Shipment CopyShipment()
+        {
+            return new StandardShipment(TrackingCode,Description,Weight,DeliveryFee,Destination);
+        }
+       
 
     }
 }
